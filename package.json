@@ -1,0 +1,17 @@
+{
+  "name": "microfrontend",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "shell",
+    "mfe-charts",
+    "mfe-ai",
+    "mock-server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w shell\" \"npm run dev -w mfe-charts\" \"npm run dev -w mfe-ai\" \"npm run dev -w mock-server\""
+  },
+  "devDependencies": {
+    "concurrently": "9.2.1"
+  }
+}
