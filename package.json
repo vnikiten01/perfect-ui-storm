@@ -9,7 +9,7 @@
     "mock-server"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev -w shell\" \"npm run dev -w mfe-charts\" \"npm run dev -w mfe-ai\" \"npm run dev -w mock-server\""
+    "dev": "concurrently -n shell,charts,ai,mock -c cyan,yellow,magenta,green \"npm run dev -w shell\" \"npm run dev -w mfe-charts\" \"npm run dev -w mfe-ai\" \"npm run dev -w mock-server\""
   },
   "devDependencies": {
     "concurrently": "9.2.1"
