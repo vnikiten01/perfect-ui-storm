@@ -1,3 +1,14 @@
+# Dependencies
 node_modules
-.env.local
+
+# Environment files
 .env
+.env.local
+.env.*.local
+
+# Build outputs
+dist
+.next
+
+# OS
+.DS_Store
