@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  mock-server:
+    build:
+      context: ./mock-server
+    ports:
+      - "4000:4000"
+    networks:
+      - prism-net
+
+  mfe-charts:
+    build:
+      context: ./mfe-charts
+    ports:
+      - "3001:80"
+    networks:
+      - prism-net
+
+  mfe-ai:
+    build:
+      context: ./mfe-ai
+    ports:
+      - "3002:80"
+    networks:
+      - prism-net
+
+  shell:
+    build:
+      context: ./shell
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_MOCK_SERVER_URL=http://localhost:4000
+      - NEXT_PUBLIC_CHARTS_MFE_URL=http://localhost:3001
+      - NEXT_PUBLIC_AI_MFE_URL=http://localhost:3002
+    depends_on:
+      - mock-server
+      - mfe-charts
+      - mfe-ai
+    networks:
+      - prism-net
+
+networks:
+  prism-net:
+    driver: bridge
